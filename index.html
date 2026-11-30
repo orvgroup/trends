@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>WorldPulse - Global Trends</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --bg:#080b14;
+    --panel:#101522;
+    --panel2:#151c2b;
+    --border:#222b3d;
+    --text:#f1f5ff;
+    --muted:#8995aa;
+    --blue:#6685ff;
+    --purple:#a78bfa;
+    --green:#35d69a;
+    --red:#ff7185;
+}
+
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+}
+
+button,input,select {font:inherit}
+
+button {cursor:pointer}
+
+.app {
+    max-width:1500px;
+    margin:auto;
+    padding:25px 35px;
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0 25px;
+    border-bottom:1px solid var(--border);
+    gap:15px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Space Grotesk';
+    font-size:23px;
+    font-weight:700;
+}
+
+.logo {
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#6685ff,#a78bfa);
+    color:white;
+}
+
+.logo svg {width:24px}
+
+.brand span {color:var(--blue)}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.live {
+    color:var(--green);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.dot {
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+}
+
+.refresh {
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.refresh:hover {background:var(--panel2)}
+
+.hero {
+    padding:45px 0 30px;
+}
+
+.eyebrow {
+    color:var(--blue);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+h1 {
+    font-family:'Space Grotesk';
+    font-size:clamp(32px,5vw,54px);
+    line-height:1.1;
+    margin:14px 0;
+}
+
+h1 span {
+    background:linear-gradient(90deg,#6685ff,#bb9cff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle {
+    color:var(--muted);
+    font-size:15px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:15px 0 30px;
+}
+
+.stat {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:21px;
+}
+
+.stat-top {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.stat-icon {
+    width:35px;
+    height:35px;
+    display:grid;
+    place-items:center;
+    background:#1b2742;
+    color:var(--blue);
+    border-radius:10px;
+}
+
+.stat-value {
+    font-family:'Space Grotesk';
+    font-size:30px;
+    font-weight:700;
+    margin-top:13px;
+}
+
+.stat-note {
+    color:var(--green);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.toolbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:28px 0 18px;
+}
+
+.section-title {
+    font-family:'Space Grotesk';
+    font-size:21px;
+    font-weight:700;
+}
+
+.filters {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+select,.search {
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    outline:none;
+}
+
+.search {
+    min-width:210px;
+}
+
+select:focus,.search:focus {
+    border-color:var(--blue);
+}
+
+.categories {
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:5px 0 17px;
+}
+
+.cat {
+    flex-shrink:0;
+    padding:9px 16px;
+    border-radius:30px;
+    border:1px solid var(--border);
+    color:var(--muted);
+    background:var(--panel);
+    font-size:12px;
+}
+
+.cat.active {
+    background:#25345d;
+    border-color:#526ed0;
+    color:white;
+}
+
+.results-info {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:12px;
+    margin:8px 0 15px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+
+.card {
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    min-height:175px;
+    display:flex;
+    flex-direction:column;
+    transition:.2s;
+    animation:appear .35s ease both;
+}
+
+.card:hover {
+    transform:translateY(-3px);
+    border-color:#5069b5;
+    background:#141b2b;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(10px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.rank {
+    font-size:12px;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.trend-tag {
+    font-size:10px;
+    color:var(--green);
+    background:#14362f;
+    border-radius:20px;
+    padding:5px 9px;
+}
+
+.card h3 {
+    font-family:'Space Grotesk';
+    font-size:17px;
+    line-height:1.4;
+    margin:19px 0;
+    overflow-wrap:anywhere;
+}
+
+.card-bottom {
+    margin-top:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:11px;
+    gap:8px;
+}
+
+.country {
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.view-link {
+    color:var(--blue);
+    text-decoration:none;
+    font-weight:700;
+}
+
+.view-link:hover {color:#a7baff}
+
+.loading,.empty {
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 15px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    color:var(--muted);
+}
+
+.spinner {
+    display:inline-block;
+    width:27px;
+    height:27px;
+    border:3px solid #28334a;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    margin-bottom:12px;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+.footer {
+    text-align:center;
+    border-top:1px solid var(--border);
+    padding:25px 0;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:50px;
+}
+
+.error-note {
+    color:#ffb2bd;
+    font-size:12px;
+    margin:10px 0;
+}
+
+@media(max-width:950px) {
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px) {
+    .app {padding:15px}
+    .brand {font-size:19px}
+    .header-right {gap:8px}
+    .live {display:none}
+    .stats {grid-template-columns:1fr 1fr}
+    .stats .stat:last-child {grid-column:1/-1}
+    .grid {grid-template-columns:1fr}
+    .filters {width:100%}
+    .filters select,.search {flex:1;min-width:0;width:100%}
+    h1 {font-size:35px}
+    .hero {padding-top:35px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="brand">
+        <div class="logo"><i data-lucide="globe-2"></i></div>
+        WORLD<span>PULSE</span>
+    </div>
+
+    <div class="header-right">
+        <div class="live">
+            <span class="dot"></span> GLOBAL FEED
+        </div>
+
+        <button class="refresh" onclick="loadTrends()">
+            <i data-lucide="refresh-cw" width="15"></i>
+            Refresh
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Global Search Intelligence</div>
+
+    <h1>Discover what the<br><span>world is searching.</span></h1>
+
+    <p class="subtitle">
+        Explore trending topics and popular searches across countries.
+    </p>
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-top">
+            Countries monitored
+            <div class="stat-icon"><i data-lucide="globe"></i></div>
+        </div>
+        <div class="stat-value" id="countryCount">10</div>
+        <div class="stat-note">Selected country feeds</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            Trending topics
+            <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+        </div>
+        <div class="stat-value" id="trendCount">--</div>
+        <div class="stat-note">Topics received from feeds</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">
+            Last updated
+            <div class="stat-icon"><i data-lucide="clock"></i></div>
+        </div>
+        <div class="stat-value" id="lastUpdated" style="font-size:19px">--</div>
+        <div class="stat-note">Automatic refresh: 10 min</div>
+    </div>
+
+</section>
+
+<div class="toolbar">
+    <div class="section-title">🔥 Trending Searches</div>
+
+    <div class="filters">
+        <select id="countryFilter" onchange="renderTrends()">
+            <option value="all">🌍 All Countries</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="IN">🇮🇳 India</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="CA">🇨🇦 Canada</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="JP">🇯🇵 Japan</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="BR">🇧🇷 Brazil</option>
+            <option value="KR">🇰🇷 South Korea</option>
+        </select>
+
+        <input
+            type="search"
+            class="search"
+            id="searchInput"
+            placeholder="Search a keyword..."
+            oninput="renderTrends()"
+        >
+    </div>
+</div>
+
+<div class="categories" id="categories">
+    <button class="cat active" data-category="all">All Topics</button>
+    <button class="cat" data-category="technology">Technology</button>
+    <button class="cat" data-category="business">Business</button>
+    <button class="cat" data-category="sports">Sports</button>
+    <button class="cat" data-category="entertainment">Entertainment</button>
+    <button class="cat" data-category="education">Education</button>
+    <button class="cat" data-category="other">Others</button>
+</div>
+
+<div class="results-info">
+    <span id="resultLabel">Loading global trends...</span>
+    <span>Source: Google Trends RSS</span>
+</div>
+
+<div class="error-note" id="errorNote"></div>
+
+<div class="grid" id="trends">
+    <div class="loading">
+        <div class="spinner"></div>
+        <div>Discovering global trends...</div>
+    </div>
+</div>
+
+<footer class="footer">
+    WORLD PULSE © 2026 · Global Search Intelligence
+    <br><br>
+    Data sourced from Google Trends RSS via RSS-to-JSON.
+    Search interest is not exact search volume.
+</footer>
+
+</div>
+
+<script>
+const countries = [
+    {code:'US',name:'United States',flag:'🇺🇸'},
+    {code:'IN',name:'India',flag:'🇮🇳'},
+    {code:'GB',name:'United Kingdom',flag:'🇬🇧'},
+    {code:'CA',name:'Canada',flag:'🇨🇦'},
+    {code:'AU',name:'Australia',flag:'🇦🇺'},
+    {code:'JP',name:'Japan',flag:'🇯🇵'},
+    {code:'DE',name:'Germany',flag:'🇩🇪'},
+    {code:'FR',name:'France',flag:'🇫🇷'},
+    {code:'BR',name:'Brazil',flag:'🇧🇷'},
+    {code:'KR',name:'South Korea',flag:'🇰🇷'}
+];
+
+let allTrends = [];
+let activeCategory = 'all';
+let loading = false;
+
+const grid = document.getElementById('trends');
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
+}
+
+function getCategory(title) {
+    const text = title.toLowerCase();
+
+    const groups = {
+        technology: [
+            'ai','artificial intelligence','google','apple',
+            'iphone','android','tech','software','chatgpt',
+            'microsoft','samsung','computer','robot'
+        ],
+        business: [
+            'stock','market','business','money','bank',
+            'finance','crypto','bitcoin','economy','shares'
+        ],
+        sports: [
+            'football','cricket','nba','nfl','tennis',
+            'match','fifa','premier league','champions league',
+            'player','team','score'
+        ],
+        entertainment: [
+            'movie','film','music','actor','actress',
+            'celebrity','netflix','trailer','album','show'
+        ],
+        education: [
+            'exam','university','school','college',
+            'result','education','admission','student'
+        ]
+    };
+
+    for (const category in groups) {
+        if (groups[category].some(word => text.includes(word))) {
+            return category;
+        }
+    }
+
+    return 'other';
+}
+
+function getCountry(code) {
+    return countries.find(c => c.code === code) || {
+        name:code,
+        flag:'🌍'
+    };
+}
+
+function getTime(date) {
+    if (!date) return 'Recently';
+
+    const parsed = new Date(date);
+
+    if (isNaN(parsed.getTime())) return 'Recently';
+
+    return parsed.toLocaleString([], {
+        month:'short',
+        day:'numeric',
+        hour:'2-digit',
+        minute:'2-digit'
+    });
+}
+
+async function fetchCountry(country) {
+    const rssURL =
+        `https://trends.google.com/trending/rss?geo=${country.code}`;
+
+    const apiURL =
+        'https://api.rss2json.com/v1/api.json?rss_url=' +
+        encodeURIComponent(rssURL);
+
+    const response = await fetch(apiURL);
+
+    if (!response.ok) {
+        throw new Error('Feed request failed');
+    }
+
+    const data = await response.json();
+
+    if (data.status !== 'ok' || !Array.isArray(data.items)) {
+        throw new Error('Invalid feed');
+    }
+
+    return data.items.map(item => ({
+        title:item.title || 'Untitled trend',
+        link:item.link || '',
+        published:item.pubDate || '',
+        country:country.name,
+        code:country.code,
+        flag:country.flag,
+        category:getCategory(item.title || '')
+    }));
+}
+
+async function loadTrends() {
+    if (loading) return;
+
+    loading = true;
+
+    const refreshButton = document.querySelector('.refresh');
+
+    refreshButton.disabled = true;
+    refreshButton.style.opacity = '.6';
+
+    grid.innerHTML = `
+        <div class="loading">
+            <div class="spinner"></div>
+            <div>Fetching worldwide trending searches...</div>
+        </div>
+    `;
+
+    document.getElementById('errorNote').textContent = '';
+
+    const results = [];
+    const failures = [];
+
+    // Limit concurrent requests to reduce provider throttling.
+    let nextIndex = 0;
+
+    async function worker() {
+        while (nextIndex < countries.length) {
+            const country = countries[nextIndex++];
+
+            try {
+                const trends = await fetchCountry(country);
+                results.push(...trends);
+            } catch (error) {
+                failures.push(country.name);
+            }
+        }
+    }
+
+    try {
+        await Promise.all([
+            worker(),
+            worker(),
+            worker()
+        ]);
+
+        allTrends = results;
+
+        document.getElementById('trendCount').textContent =
+            results.length;
+
+        document.getElementById('countryCount').textContent =
+            countries.length - failures.length;
+
+        document.getElementById('lastUpdated').textContent =
+            new Date().toLocaleTimeString([], {
+                hour:'2-digit',
+                minute:'2-digit'
+            });
+
+        if (failures.length) {
+            document.getElementById('errorNote').textContent =
+                'Some feeds could not load: ' + failures.join(', ');
+        }
+
+        if (!results.length) {
+            grid.innerHTML = `
+                <div class="empty">
+                    <h3>Unable to load trends</h3>
+                    <p>Check your internet connection and try again.</p>
+                    <button class="refresh" onclick="loadTrends()">
+                        Retry
+                    </button>
+                </div>
+            `;
+        } else {
+            renderTrends();
+        }
+
+    } finally {
+        loading = false;
+        refreshButton.disabled = false;
+        refreshButton.style.opacity = '1';
+    }
+
+    lucide.createIcons();
+}
+
+function renderTrends() {
+    const country = document.getElementById('countryFilter').value;
+    const search = document.getElementById('searchInput')
+        .value.toLowerCase().trim();
+
+    const filtered = allTrends.filter(item => {
+        const countryMatch =
+            country === 'all' || item.code === country;
+
+        const searchMatch =
+            item.title.toLowerCase().includes(search);
+
+        const categoryMatch =
+            activeCategory === 'all' ||
+            item.category === activeCategory;
+
+        return countryMatch && searchMatch && categoryMatch;
+    });
+
+    document.getElementById('resultLabel').textContent =
+        `Showing ${filtered.length} trending topics`;
+
+    if (!filtered.length) {
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>No matching trends</h3>
+                <p>Try another country or keyword.</p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map((item,index) => {
+        const countryData = getCountry(item.code);
+
+        let safeLink = '#';
+
+        try {
+            const url = new URL(item.link);
+            if (url.protocol === 'https:' || url.protocol === 'http:') {
+                safeLink = url.href;
+            }
+        } catch (e) {}
+
+        return `
+            <article class="card">
+                <div class="card-top">
+                    <span class="rank">#${index + 1}</span>
+                    <span class="trend-tag">TRENDING</span>
+                </div>
+
+                <h3>${escapeHTML(item.title)}</h3>
+
+                <div class="card-bottom">
+                    <span class="country">
+                        ${countryData.flag}
+                        ${escapeHTML(item.country)}
+                    </span>
+
+                    <a
+                        class="view-link"
+                        href="${escapeHTML(safeLink)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Explore ↗
+                    </a>
+                </div>
+
+                <div style="
+                    margin-top:12px;
+                    color:#77849b;
+                    font-size:10px;
+                ">
+                    ${escapeHTML(getTime(item.published))}
+                    · ${escapeHTML(item.category)}
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+document.querySelectorAll('.cat').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.cat').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        activeCategory = button.dataset.category;
+
+        renderTrends();
+    });
+});
+
+// Initial load
+loadTrends();
+
+// Refresh every 10 minutes
+setInterval(() => {
+    loadTrends();
+}, 10 * 60 * 1000);
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>
